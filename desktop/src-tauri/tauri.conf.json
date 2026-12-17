@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DiscordMusic",
+  "mainBinaryName": "DiscordMusic",
+  "version": "1.1.0",
+  "identifier": "com.discordmusic.desktop",
+  "build": { "beforeDevCommand": "npm run dev", "devUrl": "http://localhost:1420", "beforeBuildCommand": "npm run build", "frontendDist": "../dist" },
+  "app": {
+    "windows": [],
+    "security": { "csp": "default-src 'self'; img-src 'self' data: https://i.ytimg.com https://*.spotifycdn.com https://i.scdn.co https://mosaic.scdn.co https://cdn.discordapp.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "DiscordMusic",
+    "shortDescription": "Self-hosted Discord music bot",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "resources": { "resources/": "resources/" },
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper" },
+      "nsis": { "installMode": "currentUser", "installerIcon": "icons/icon.ico", "languages": ["English", "Spanish"], "displayLanguageSelector": false, "startMenuFolder": "DiscordMusic", "installerHooks": "hooks.nsh" }
+    }
+  }
+}

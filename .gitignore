@@ -1,0 +1,8 @@
+node_modules/
+dist/
+target/
+vendor/
+release/
+desktop/src-tauri/gen/
+desktop/src-tauri/resources/
+*.log
